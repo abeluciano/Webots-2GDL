@@ -1,0 +1,33 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "../protos/TwoLink.proto"
+
+WorldInfo {
+}
+Viewpoint {
+  orientation -0.1940697088962477 0.22249444644063474 0.9554230316420058 1.4798529269233798
+  position -0.5395190516179937 -3.2202539213996615 1.4859714380252582
+}
+RectangleArena {
+}
+TwoLink {
+  hidden position_0_0 -1.2519423181950715
+  hidden translation_3 0.07836963466720803 -0.23739882131579415 0.25
+  hidden rotation_3 0 0 -1 1.2519423181950715
+  hidden position_3_0 1.3663836012126662
+  hidden linearVelocity_3 0.01492948978700317 0.005463791729638716 -3.2068509157225263e-07
+  hidden angularVelocity_3 2.3247396140749123e-06 -3.021463483831585e-06 0.06399033286328004
+  hidden translation_4 0.30074803684098 0.24479509136579217 0.1
+  hidden rotation_4 0 0 1 1.3663836012126662
+  hidden linearVelocity_4 0.021260109339489533 0.07983227198693332 7.202647833453532e-07
+  hidden angularVelocity_4 3.6511791855764822e-06 -5.099410161727336e-06 0.27896719448099216
+  name "two_link"
+  customData "q"
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}

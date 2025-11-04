@@ -1,0 +1,124 @@
+#VRML_SIM R2023a utf8
+PROTO TwoLink [
+  field SFVec3f    translation  0 0 0
+  field SFRotation rotation     0 1 0 0
+  field SFFloat    link1Length  0.5
+  field SFFloat    link2Length  0.5
+  field SFString   controller   "two_link"
+  field SFString   name         ""
+  field SFString   customData   ""
+]
+{
+  Robot {
+    translation IS translation
+    rotation IS rotation
+    controller IS controller
+    name IS name
+    customData IS customData
+
+    children [
+      Receiver { }
+      Emitter { }
+
+      DEF baseObject Transform {
+        translation 0 0 0.1
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.21529 0.543008 0.99855
+              metalness 0
+            }
+            geometry Cylinder {
+              height 0.2
+              radius 0.2
+            }
+          }
+        ]
+      }
+
+      HingeJoint {
+        jointParameters HingeJointParameters {
+          axis 0 0 1
+        }
+        device [
+          PositionSensor { name "joint1" }
+          RotationalMotor {
+            name "motor1"
+            acceleration 2
+            maxVelocity 3.14
+            maxTorque 2
+          }
+        ]
+        endPoint Solid {
+          translation 0.25 0 0.25
+          children [
+            HingeJoint {
+              jointParameters HingeJointParameters {
+                axis 0 0 1
+                anchor 0.25 0 0
+                dampingConstant 0.1
+              }
+              device [
+                PositionSensor { name "joint2" }
+                RotationalMotor {
+                  name "motor2"
+                  acceleration 2
+                  maxVelocity 6.28
+                  maxTorque 1.5
+                }
+              ]
+              endPoint Solid {
+                translation 0.5 0 0.1
+                children [
+                  DEF link2Shape Transform {
+                    rotation 0 1 0 1.5708
+                    children [
+                      Shape {
+                        appearance DEF greenAppearance PBRAppearance {
+                          baseColor 0.413001 1 0.33489
+                          metalness 0
+                        }
+                        geometry Cylinder {
+                          height 0.5
+                          radius 0.05
+                        }
+                      }
+                    ]
+                  }
+                ]
+                name "link2"
+                boundingObject USE link2Shape
+                physics Physics {
+                  density 211.7
+                  mass -1
+                }
+              }
+            }
+            DEF link1Shape Transform {
+              rotation 0 1 0 1.5708
+              children [
+                Shape {
+                  appearance DEF redAppearance PBRAppearance {
+                    baseColor 0.990494 0.516915 0.468254
+                    metalness 0
+                  }
+                  geometry Cylinder {
+                    height 0.5
+                    radius 0.05
+                  }
+                }
+              ]
+            }
+          ]
+          name "link1"
+          boundingObject USE link1Shape
+          physics Physics {
+            density 211.7
+            mass -1
+          }
+        }
+      }
+    ]
+    boundingObject USE baseObject
+  }
+}
